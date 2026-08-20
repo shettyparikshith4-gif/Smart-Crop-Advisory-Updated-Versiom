@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Crop Advisory System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="logo-box">
+            <div class="logo-icon">🌱</div>
+
+            <h2>SMART CROP</h2>
+            <p>ADVISORY SYSTEM</p>
+        </div>
+
+        <div class="language-box">
+
+            <label data-lang="language">
+                Language
+            </label>
+
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="hi">हिन्दी</option>
+                <option value="te">తెలుగు</option>
+                <option value="ml">മലയാളം</option>
+            </select>
+
+        </div>
+
+        <nav>
+
+            <button
+                class="nav-button active"
+                data-page="dashboard"
+                data-lang="dashboard"
+            >
+                Dashboard
+            </button>
+
+            <button
+                class="nav-button"
+                data-page="farmer"
+                data-lang="farmerRegistration"
+            >
+                Farmer Registration
+            </button>
+
+            <button
+                class="nav-button"
+                data-page="advisory"
+                data-lang="smartAdvisory"
+            >
+                Smart Crop Advisory
+            </button>
+
+            <button
+                class="nav-button"
+                data-page="history"
+                data-lang="viewHistory"
+            >
+                View History
+            </button>
+
+            <button
+                class="nav-button"
+                data-page="search"
+                data-lang="searchFarmer"
+            >
+                Search Farmer
+            </button>
+
+            <button
+                class="nav-button"
+                data-page="about"
+                data-lang="about"
+            >
+                About
+            </button>
+
+        </nav>
+
+        <p class="sidebar-footer">
+            Smart Farming • Better Decisions
+        </p>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="page active-page">
+
+            <div class="page-header">
+
+                <div>
+                    <p class="small-title" data-lang="smartAgriculture">
+                        SMART AGRICULTURE
+                    </p>
+
+                    <h1 data-lang="dashboard">
+                        Dashboard
+                    </h1>
+
+                    <p data-lang="welcomeText">
+                        Welcome to the Smart Crop Advisory System
+                    </p>
+                </div>
+
+                <div class="system-status" data-lang="systemReady">
+                    ● System Ready
+                </div>
+
+            </div>
+
+
+            <div class="hero-section">
+
+                <div>
+
+                    <span class="hero-chip" data-lang="farmerSupport">
+                        Farmer Decision Support
+                    </span>
+
+                    <h2 data-lang="heroTitle">
+                        Better farm data. Better crop decisions.
+                    </h2>
+
+                    <p data-lang="heroDescription">
+                        Analyse farm conditions, nutrients and budget to receive a simple crop recommendation.
+                    </p>
+
+                    <button
+                        class="main-button"
+                        onclick="openPage('advisory')"
+                        data-lang="generateAdvisory"
+                    >
+                        Generate Crop Advisory
+                    </button>
+
+                </div>
+
+                <div class="hero-icon">
+                    🌾
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <p data-lang="totalRecords">
+                        Total Records
+                    </p>
+
+                    <h2 id="totalRecords">
+                        0
+                    </h2>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p data-lang="registeredFarmers">
+                        Registered Farmers
+                    </p>
+
+                    <h2 id="registeredFarmers">
+                        0
+                    </h2>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <p data-lang="cropAdvisories">
+                        Crop Advisories
+                    </p>
+
+                    <h2 id="cropAdvisories">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <h2 class="section-heading" data-lang="quickAccess">
+                Quick Access
+            </h2>
+
+
+            <div class="feature-grid">
+
+                <div class="feature-card" onclick="openPage('farmer')">
+
+                    <div class="feature-icon">
+                        👨‍🌾
+                    </div>
+
+                    <h3 data-lang="farmerRegistration">
+                        Farmer Registration
+                    </h3>
+
+                    <p data-lang="farmerCardText">
+                        Register farmer and land details.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card" onclick="openPage('advisory')">
+
+                    <div class="feature-icon">
+                        🌱
+                    </div>
+
+                    <h3 data-lang="smartAdvisory">
+                        Smart Crop Advisory
+                    </h3>
+
+                    <p data-lang="advisoryCardText">
+                        Generate crop, fertilizer and budget advice.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card" onclick="openPage('history')">
+
+                    <div class="feature-icon">
+                        📋
+                    </div>
+
+                    <h3 data-lang="viewHistory">
+                        View History
+                    </h3>
+
+                    <p data-lang="historyCardText">
+                        View saved farmer and advisory records.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card" onclick="openPage('search')">
+
+                    <div class="feature-icon">
+                        🔍
+                    </div>
+
+                    <h3 data-lang="searchFarmer">
+                        Search Farmer
+                    </h3>
+
+                    <p data-lang="searchCardText">
+                        Find a saved farmer using their name.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FARMER REGISTRATION -->
+
+        <section id="farmer" class="page">
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="small-title">
+                        FARMER DATABASE
+                    </p>
+
+                    <h1 data-lang="farmerRegistration">
+                        Farmer Registration
+                    </h1>
+
+                    <p data-lang="registrationDescription">
+                        Enter farmer and land details.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-card">
+
+                <form id="farmerForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label data-lang="farmerName">
+                                Farmer Name
+                            </label>
+
+                            <input
+                                id="farmerName"
+                                type="text"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label data-lang="location">
+                                Location
+                            </label>
+
+                            <input
+                                id="farmerLocation"
+                                type="text"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label data-lang="phoneNumber">
+                                Phone Number
+                            </label>
+
+                            <input
+                                id="farmerPhone"
+                                type="text"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label data-lang="landArea">
+                                Land Area (Acres)
+                            </label>
+
+                            <input
+                                id="farmerLand"
+                                type="number"
+                                min="0.1"
+                                step="0.1"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="main-button"
+                        type="submit"
+                        data-lang="registerFarmer"
+                    >
+                        Register Farmer
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- SMART ADVISORY -->
+
+        <section id="advisory" class="page">
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="small-title">
+                        FARM DECISION SUPPORT
+                    </p>
+
+                    <h1 data-lang="smartAdvisory">
+                        Smart Crop Advisory
+                    </h1>
+
+                    <p data-lang="advisoryDescription">
+                        Enter farm conditions and your available farming budget.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-card">
+
+                <form id="advisoryForm">
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label data-lang="farmerName">
+                                Farmer Name
+                            </label>
+
+                            <input
+                                id="advisoryName"
+                                type="text"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label data-lang="location">
+                                Location
+                            </label>
+
+                            <input
+                                id="advisoryLocation"
+                                type="text"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label data-lang="soilType">
+                                Soil Type
+                            </label>
+
+                            <select id="soilType">
+                                <option value="Red">Red</option>
+                                <option value="Black">Black</option>
+                                <option value="Alluvial">Alluvial</option>
+                                <option value="Laterite">Laterite</option>
+                                <option value="Sandy">Sandy</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label data-lang="season">
+                                Season
+                            </label>
+
+                            <select id="season">
+                                <option value="Kharif">Kharif</option>
+                                <option value="Rabi">Rabi</option>
+                                <option value="Summer">Summer</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label data-lang="landArea">
+                                Land Area (Acres)
+                            </label>
+
+                            <input
+                                id="landArea"
+                                type="number"
+                                min="0.1"
+                                step="0.1"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label data-lang="availableBudget">
+                                Available Budget (₹)
+                            </label>
+
+                            <input
+                                id="availableBudget"
+                                type="number"
+                                min="0"
+                                placeholder="60000"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label data-lang="rainfall">
+                                Rainfall (mm)
+                            </label>
+
+                            <input
+                                id="rainfall"
+                                type="number"
+                                min="0"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label data-lang="temperature">
+                                Temperature (°C)
+                            </label>
+
+                            <input
+                                id="temperature"
+                                type="number"
+                                step="0.1"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label data-lang="soilPH">
+                                Soil pH
+                            </label>
+
+                            <input
+                                id="soilPH"
+                                type="number"
+                                min="0"
+                                max="14"
+                                step="0.1"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label data-lang="waterAvailability">
+                                Water Availability
+                            </label>
+
+                            <select id="waterAvailability">
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Nitrogen (N)
+                            </label>
+
+                            <input
+                                id="nitrogen"
+                                type="number"
+                                min="0"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Phosphorus (P)
+                            </label>
+
+                            <input
+                                id="phosphorus"
+                                type="number"
+                                min="0"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Potassium (K)
+                            </label>
+
+                            <input
+                                id="potassium"
+                                type="number"
+                                min="0"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="main-button"
+                        type="submit"
+                        data-lang="generateAdvisory"
+                    >
+                        Generate Crop Advisory
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div
+                id="resultCard"
+                class="result-card hidden"
+            >
+
+                <div class="result-header">
+
+                    <div>
+
+                        <p class="small-title" data-lang="recommendationGenerated">
+                            RECOMMENDATION GENERATED
+                        </p>
+
+                        <h2 data-lang="advisoryResult">
+                            Crop Advisory Result
+                        </h2>
+
+                    </div>
+
+                    <span id="suitabilityBadge" class="badge">
+                        Good
+                    </span>
+
+                </div>
+
+
+                <div class="crop-result">
+
+                    <p data-lang="recommendedCrop">
+                        Recommended Crop
+                    </p>
+
+                    <h2 id="recommendedCrop">
+                        -
+                    </h2>
+
+                    <p>
+
+                        <span data-lang="alternativeCrops">
+                            Alternative Crops
+                        </span>
+
+                        :
+
+                        <strong id="alternativeCrops">
+                            -
+                        </strong>
+
+                    </p>
+
+                </div>
+
+
+                <div class="advice-grid">
+
+                    <div class="advice-card">
+
+                        <h3 data-lang="fertilizerAdvice">
+                            Fertilizer Advice
+                        </h3>
+
+                        <p id="fertilizerAdvice">
+                            -
+                        </p>
+
+                    </div>
+
+
+                    <div class="advice-card">
+
+                        <h3 data-lang="irrigationAdvice">
+                            Irrigation Advice
+                        </h3>
+
+                        <p id="irrigationAdvice">
+                            -
+                        </p>
+
+                    </div>
+
+
+                    <div class="advice-card">
+
+                        <h3 data-lang="npkStatus">
+                            NPK Status
+                        </h3>
+
+                        <p id="npkAdvice">
+                            -
+                        </p>
+
+                    </div>
+
+
+                    <div class="advice-card">
+
+                        <h3 data-lang="phAdvice">
+                            Soil pH Advice
+                        </h3>
+
+                        <p id="phAdvice">
+                            -
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="budget-section">
+
+                    <h2>
+                        💰
+                        <span data-lang="budgetAnalysis">
+                            Budget Analysis
+                        </span>
+                    </h2>
+
+
+                    <div class="budget-grid">
+
+                        <div class="budget-card">
+
+                            <span data-lang="seedCost">
+                                Seed / Planting Cost
+                            </span>
+
+                            <strong id="seedCost">
+                                ₹0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="budget-card">
+
+                            <span data-lang="fertilizerCost">
+                                Fertilizer Cost
+                            </span>
+
+                            <strong id="fertilizerCost">
+                                ₹0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="budget-card">
+
+                            <span data-lang="irrigationCost">
+                                Irrigation Cost
+                            </span>
+
+                            <strong id="irrigationCost">
+                                ₹0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="budget-card">
+
+                            <span data-lang="labourCost">
+                                Labour Cost
+                            </span>
+
+                            <strong id="labourCost">
+                                ₹0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="budget-card">
+
+                            <span data-lang="otherExpenses">
+                                Other Expenses
+                            </span>
+
+                            <strong id="otherCost">
+                                ₹0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="budget-card total-cost">
+
+                            <span data-lang="totalEstimatedCost">
+                                Total Estimated Cost
+                            </span>
+
+                            <strong id="totalCost">
+                                ₹0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="budgetMessage" class="budget-message">
+                    </div>
+
+
+                    <p class="budget-note" data-lang="budgetDisclaimer">
+                        Budget figures are prototype estimates and may vary depending on location and current market prices.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY -->
+
+        <section id="history" class="page">
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="small-title">
+                        SAVED RECORDS
+                    </p>
+
+                    <h1 data-lang="viewHistory">
+                        View History
+                    </h1>
+
+                </div>
+
+
+                <button
+                    class="danger-button"
+                    onclick="clearHistory()"
+                    data-lang="clearHistory"
+                >
+                    Clear History
+                </button>
+
+            </div>
+
+
+            <div id="historyContainer" class="records-container">
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+
+        <section id="search" class="page">
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="small-title">
+                        FARMER SEARCH
+                    </p>
+
+                    <h1 data-lang="searchFarmer">
+                        Search Farmer
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="search-box">
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Enter farmer name"
+                >
+
+                <button
+                    class="main-button"
+                    onclick="searchFarmer()"
+                    data-lang="search"
+                >
+                    Search
+                </button>
+
+            </div>
+
+
+            <div id="searchResults" class="records-container">
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section id="about" class="page">
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="small-title">
+                        PROJECT INFORMATION
+                    </p>
+
+                    <h1 data-lang="about">
+                        About
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="about-grid">
+
+                <div class="about-card">
+
+                    <h2 data-lang="purpose">
+                        Purpose
+                    </h2>
+
+                    <p data-lang="purposeDescription">
+                        Help small and marginal farmers make better crop decisions.
+                    </p>
+
+                </div>
+
+
+                <div class="about-card">
+
+                    <h2 data-lang="features">
+                        Features
+                    </h2>
+
+                    <p data-lang="featuresDescription">
+                        Crop recommendation, fertilizer guidance, irrigation guidance, multilingual support and budget estimation.
+                    </p>
+
+                </div>
+
+
+                <div class="about-card">
+
+                    <h2 data-lang="languages">
+                        Languages
+                    </h2>
+
+                    <p>
+                        English • ಕನ್ನಡ • हिन्दी • తెలుగు • മലയാളം
+                    </p>
+
+                </div>
+
+
+                <div class="about-card">
+
+                    <h2 data-lang="technology">
+                        Technology
+                    </h2>
+
+                    <p>
+                        HTML • CSS • JavaScript • LocalStorage
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<div id="toast" class="toast">
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
